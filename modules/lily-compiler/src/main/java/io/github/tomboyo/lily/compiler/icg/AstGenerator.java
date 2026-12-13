@@ -4,12 +4,9 @@ import static java.util.function.Function.identity;
 import static org.slf4j.LoggerFactory.getLogger;
 
 import io.github.tomboyo.lily.compiler.ast.Ast;
-import io.github.tomboyo.lily.compiler.ast.AstDirectory;
 import io.github.tomboyo.lily.compiler.ast.AstOperations;
-import io.github.tomboyo.lily.compiler.ast.AstTemplate;
 import io.github.tomboyo.lily.compiler.ast.Fqn;
 import io.github.tomboyo.lily.compiler.ast.PackageName;
-import io.github.tomboyo.lily.compiler.ast.ParameterLocation;
 import io.github.tomboyo.lily.compiler.ast.SimpleName;
 import io.github.tomboyo.lily.compiler.oas.model.Components;
 import io.github.tomboyo.lily.compiler.oas.model.OpenApi;
@@ -77,25 +74,6 @@ public class AstGenerator {
             .flatMap(identity());
 
     if (Config.isDevMode()) {
-      var templates =
-          evaluatedPathItems.stream()
-              .map(OasOperationToAst.TagsOperationAndAst::operation)
-              .map(
-                  operation ->
-                      new AstTemplate(
-                          Fqn.newBuilder(
-                                  basePackage.resolve("templates"), operation.operationName())
-                              .build(),
-                          operation.parameters().stream()
-                              .filter(p -> ParameterLocation.PATH == p.location())
-                              .toList()))
-              .collect(Collectors.toSet());
-      var directory =
-          new AstDirectory(
-              Fqn.newBuilder(basePackage, SimpleName.of("Directory")).build(), templates);
-
-      s = Stream.concat(s, Stream.<Ast>concat(templates.stream(), Stream.of(directory)));
-
       var astOperations =
           new AstOperations(
               Fqn.newBuilder(basePackage, SimpleName.of("Operations")).build(),

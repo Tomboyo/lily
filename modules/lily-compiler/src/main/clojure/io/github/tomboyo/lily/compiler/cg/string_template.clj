@@ -32,8 +32,4 @@
     (template t)
     m))
 
-(defn directory [m] (render "directory" m))
-(defn record [m] (render "record" m))
-(defn wither [m] (render "wither" m))
-(defn empty-fn [m] (render "emptyFactory" m))
 (defn operations [m] (render "operations" m))
