@@ -6,6 +6,17 @@ public class Config {
    *     enabled.)
    */
   public static boolean isDevMode() {
-    return "dev".equalsIgnoreCase(System.getProperty("io.github.tomboyo.lily.mode", "production"));
+    return "dev".equalsIgnoreCase(getMode());
+  }
+
+  /** Throw an assertion error if the mode is not "dev." */
+  public static void assertIsDevMode() {
+    if (!isDevMode()) {
+      throw new AssertionError("Dev feature invoked in %s mode".formatted(getMode()));
+    }
+  }
+
+  private static String getMode() {
+    return System.getProperty("io.github.tomboyo.lily.mode", "production");
   }
 }

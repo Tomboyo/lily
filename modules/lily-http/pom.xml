@@ -37,6 +37,11 @@
             <groupId>com.fasterxml.jackson.datatype</groupId>
             <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
+        <dependency>
+            <groupId>io.github.std-uritemplate</groupId>
+            <artifactId>std-uritemplate</artifactId>
+            <version>2.0.13</version>
+        </dependency>
 
         <dependency>
             <groupId>org.junit.jupiter</groupId>

@@ -1,3 +1,51 @@
+operations(type, operations) ::= <<
+package <type.package>;
+
+public class <type.name> {
+  public static final com.fasterxml.jackson.databind.ObjectMapper MAPPER =
+      new com.fasterxml.jackson.databind.ObjectMapper();
+
+  private <type.name>() {}
+
+  <operations:operation(); separator="\n\n">
+}
+>>
+
+operation(op) ::= <<
+public static io.github.tomboyo.lily.http.model.Operation\<
+  io.github.tomboyo.lily.http.model.NoParameters,
+  io.github.tomboyo.lily.http.model.ParameterBindings\<
+      io.github.tomboyo.lily.http.model.NoParameters,
+      io.github.tomboyo.lily.http.model.NoParameters,
+      io.github.tomboyo.lily.http.model.NoParameters,
+      io.github.tomboyo.lily.http.model.NoParameters,
+      io.github.tomboyo.lily.http.model.NoParameters\>,
+  Void\> <op.name>() {
+  return new io.github.tomboyo.lily.http.model.Operation\<\>(
+      "<op.method>",
+      "<op.pathTemplate>",
+      new io.github.tomboyo.lily.http.model.QueryTemplate(
+          "<op.queryTemplate>",
+          <mapDotOf(op.queryStyles)>),
+      new io.github.tomboyo.lily.http.model.ParameterBindings\<\>(
+          io.github.tomboyo.lily.http.model.IParameters.none(),
+          io.github.tomboyo.lily.http.model.IParameters.none(),
+          io.github.tomboyo.lily.http.model.IParameters.none(),
+          io.github.tomboyo.lily.http.model.IParameters.none(),
+          io.github.tomboyo.lily.http.model.IParameters.none()),
+      MAPPER::writeValueAsBytes,
+      (_httpResponse) -> null);
+}
+>>
+
+// NOTE: always use map.keys. Clojure maps are also iterables of MapEntry, so
+//       ST4 <map:{x | <x>}> actually sees whole entries at a time, not keys.
+//       We _could_ abuse that to do <map:{e| e.key, e.value}>, but that isn't
+//       very portable -- using a Java map might break it!
+mapDotOf(map) ::= <<
+java.util.Map.of(<map.keys:{k | "<k>", "<map.(k)>"}; separator=",">)
+>>
+
 directory(type, templates) ::= <<
 package <type.package>;
 public class <type.name> {

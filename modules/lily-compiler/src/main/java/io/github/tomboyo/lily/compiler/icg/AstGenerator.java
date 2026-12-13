@@ -5,6 +5,7 @@ import static org.slf4j.LoggerFactory.getLogger;
 
 import io.github.tomboyo.lily.compiler.ast.Ast;
 import io.github.tomboyo.lily.compiler.ast.AstDirectory;
+import io.github.tomboyo.lily.compiler.ast.AstOperations;
 import io.github.tomboyo.lily.compiler.ast.AstTemplate;
 import io.github.tomboyo.lily.compiler.ast.Fqn;
 import io.github.tomboyo.lily.compiler.ast.PackageName;
@@ -94,6 +95,15 @@ public class AstGenerator {
               Fqn.newBuilder(basePackage, SimpleName.of("Directory")).build(), templates);
 
       s = Stream.concat(s, Stream.<Ast>concat(templates.stream(), Stream.of(directory)));
+
+      var astOperations =
+          new AstOperations(
+              Fqn.newBuilder(basePackage, SimpleName.of("Operations")).build(),
+              evaluatedPathItems.stream()
+                  .map(OasOperationToAst.TagsOperationAndAst::operation)
+                  .collect(Collectors.toSet()));
+
+      s = Stream.concat(s, Stream.of(astOperations));
     }
 
     return s;
